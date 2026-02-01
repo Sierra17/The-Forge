@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>The Forge</title>
+  <link rel="stylesheet" href="style.css" />
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b0f14">
+
+</head>
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js");
+    });
+  }
+</script>
+
+<body>
+  <main class="card">
+    <!-- HOME SCREEN -->
+    <section class="screen" id="screenHome">
+      <h1>The Forge</h1>
+      <p class="subtitle">Home Console</p>
+
+      <div class="grid">
+        <button class="btn" id="btnStart">Start</button>
+        <button class="btn" id="btnLog">Log</button>
+        <button class="btn" id="btnProfile">Profile</button>
+        <button class="btn" id="btnSettings">Settings</button>
+      </div>
+
+      <p class="status" id="status">Ready.</p>
+    </section>
+
+    <!-- START SCREEN -->
+    <section class="screen hidden" id="screenStart">
+      <h2>Start</h2>
+      <p class="subtitle">Placeholder screen.</p>
+      <button class="btn full" id="backFromStart">← Back</button>
+    </section>
+
+    <!-- LOG SCREEN -->
+    <section class="screen hidden" id="screenLog">
+  <h2>Log</h2>
+  <p class="subtitle">Quick notes saved on this device.</p>
+
+  <textarea id="logInput" class="input" rows="4" placeholder="Type a note..."></textarea>
+
+  <div class="row">
+    <button class="btn" id="saveLog">Save</button>
+    <button class="btn" id="clearLog">Clear</button>
+  </div>
+
+  <div class="list" id="logList"></div>
+
+  <button class="btn full" id="backFromLog">← Back</button>
+</section>
+
+
+    <!-- PROFILE SCREEN -->
+    <section class="screen hidden" id="screenProfile">
+      <h2>Profile</h2>
+      <p class="subtitle">Placeholder screen.</p>
+      <button class="btn full" id="backFromProfile">← Back</button>
+    </section>
+
+    <!-- SETTINGS SCREEN -->
+    <section class="screen hidden" id="screenSettings">
+      <h2>Settings</h2>
+      <p class="subtitle">Placeholder screen.</p>
+      <button class="btn full" id="backFromSettings">← Back</button>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
